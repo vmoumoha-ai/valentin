@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Für Johanna ❤️</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+(function(){
+   emailjs.init("2f72m9AOfcQekZ9fC");
+})();
+</script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #8b0000, #c1121f, #ff4d6d, #ffd6a5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1 { color:#b11226; }
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.yes { background:#c1121f; color:white; }
+.no { background:#ddd; position:absolute; }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Johanna ❤️</h1>
+    <p>So wie die Sonne aufgeht,</p>
+    <p>hast du mein Herz heller gemacht ☀️</p>
+    <p><strong>Willst du mein Valentin sein?</strong></p>
+
+    <button class="yes" onclick="yesClicked()">Ja ❤️</button>
+    <button class="no" id="noBtn">Nein 🙈</button>
+</div>
+
+<script>
+function yesClicked() {
+    emailjs.send(
+        "service_2qn5j4z",
+        "template_0jtwxsv",
+        { time: new Date().toLocaleString() }
+    );
+
+    document.getElementById("card").innerHTML = `
+        <h1>❤️ Danke Johanna ❤️</h1>
+        <p>Du hast mein Herz zum Strahlen gebracht ☀️</p>
+        <p>Ich freue mich riesig 💕</p>
+    `;
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.onmouseover = () => {
+    noBtn.style.left = Math.random()*80 + "vw";
+    noBtn.style.top = Math.random()*80 + "vh";
+};
+</script>
+
+</body>
+</html>
